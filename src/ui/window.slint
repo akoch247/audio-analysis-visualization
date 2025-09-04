@@ -1,0 +1,93 @@
+import { HorizontalBox, Button, Slider, VerticalBox } from "std-widgets.slint";
+export component GUI inherits Window {
+    callback request-backend-run();
+    callback update-chunk-duration(float);
+    callback update-most-prominent-frequencies(float);
+    callback update-least-prominent-frequencies(float);
+    callback update-lowpass-cutoff(float);
+    callback update-highpass-cutoff(float);
+    callback update-scramble-amplitudes(bool);
+    callback update-output-gain(float);
+    callback save-to-file();
+    HorizontalBox {
+        Button {
+            text: "Run the backend!";
+            clicked => {
+                request-backend-run();
+            }
+        }
+        // Chunk duration
+        VerticalBox {
+            chunk-duration := Slider {
+                min-height: 160px;
+                minimum: 0;
+                maximum: 10;
+                value: 0;
+                orientation: vertical;
+                released(value) => { update-chunk-duration(value); }
+            }
+            Text {
+                text: chunk-duration.value;
+            }
+            Text {
+                text: "Chunk Duration";
+            }
+        }
+        // Most prominent frequencies
+        VerticalBox {
+            most-prominent-frequencies := Slider {
+                min-width: 160px;
+                minimum: 0;
+                maximum: 20000;
+                value: 0;
+                orientation: vertical;
+                released(value) => { update-most-prominent-frequencies(value); }
+            }
+            Text {
+                text: most-prominent-frequencies.value;
+            }
+            Text {
+                text: "Most Prominent Frequencies";
+            }
+        }
+        // Lowpass cutoff
+        VerticalBox {
+            lowpass-cutoff := Slider {
+                min-width: 160px;
+                minimum: 20;
+                maximum: 20000;
+                value: 20;
+                orientation: vertical;
+                released(value) => { update-lowpass-cutoff(value); }
+            }
+            Text {
+                text: lowpass-cutoff.value;
+            }
+            Text {
+                text: "Lowpass Cutoff";
+            }
+        }
+        // Highpass cutoff
+        VerticalBox {
+            highpass-cutoff := Slider {
+                min-width: 160px;
+                minimum: 20;
+                maximum: 20000;
+                value: 20000;
+                orientation: vertical;
+                released(value) => { update-highpass-cutoff(value); }
+            }
+            Text {
+                text: highpass-cutoff.value;
+            }
+            Text {
+                text: "Highpass Cutoff";
+            }
+        }
+        
+        Button { 
+            text: "Save to file"; 
+            clicked => { save-to-file(); }
+        }
+    }
+}

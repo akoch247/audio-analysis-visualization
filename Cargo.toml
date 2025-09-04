@@ -1,0 +1,18 @@
+[package]
+name = "fft_final"
+version = "0.0.1"
+edition = "2021"
+description = "Fun audio processing using ffts"
+
+[dependencies]
+dft = "0.5.5"
+eframe = "0.30.0"
+egui_extras = { version = "0.30.0", features = ["all_loaders"] }
+hound = "3.5.1"
+image = { version = "0.25", features = ["png"] }
+minimp3 = "0.5.1"
+rand = "0.8.5"
+rfd = "0.15.1"
+rodio = "0.19.0"
+sonogram = "0.7.1"
+tinyfiledialogs = "3.9.1"
